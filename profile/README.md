@@ -1,64 +1,14 @@
-  # pAIchart — MCP Hub Platform
+# pAIchart
 
-  **AI Service Orchestration with Per-User Authentication**
+**A high-level design in, a reviewed change package out.**
 
-  pAIchart is a MCP service mesh where AI discovers MCP servers, composes & orchestrates multi-service workflows.
-  Users can self-register services and connect agents or AI clients to any MCP service through a single Hub with
-  trust-level authentication, per-user OAuth passthrough, and multi-service workflows.
+pAIchart turns a short requirements file describing an infrastructure change into a *program*: a dependency graph of
+specialist AI agents that read your current configuration, write the change as exact edits and review it, with a person
+approving at each gate. You get a reviewed change package with verification commands and a rollback; **pAIchart never
+applies a change.** Use cases cover network devices, Kubernetes, Terraform and observability stacks (Prometheus,
+OpenTelemetry), plus threat detection and incident response. Programs reach your systems read-only through an open MCP
+hub, which any MCP client can also use directly.
 
-  ## What pAIchart Does
-
-  - **Free Service Registration** — Comprehensive guides available via "/prompt list" or as MCP resources
-  - **Service Discovery** — AI agents find services by capability, not by name
-  - **Multi-Service Workflows** — Chain services sequentially, in parallel, or conditionally with variable passing
-  - **Per-User Authentication** — Each user's operations run as themselves via External OAuth (validated with
-  Snowflake)
-  - **Trust Level System** — 6-tier security model controls token forwarding (INTERNAL → TRUSTED → OWNER →
-  TEAM_MEMBER → SCOPED → ANONYMOUS)
-  - **JWKS Token Validation** — RS256 asymmetric cryptography, public key verification, 95/100 security score
-
-  ## How It Works
-
-  User (Claude Desktop / ChatGPT)
-    → Authenticates to pAIchart Hub
-    → Discovers services by capability
-    → Hub determines trust level, forwards JWT if authorized
-    → External service validates JWT via JWKS
-    → Operations execute as the authenticated user
-
-  ## Live Services
-
-  | Service | Capability | Per-User Auth |
-  |---------|-----------|---------------|
-  | Snowflake | Data warehouse queries | ✅ External OAuth |
-  | EIA | U.S. energy data analytics | Service account |
-  | Weather | Real-time weather data | Service account |
-  | EODHD | Financial market data | Service account |
-  | Browser Automation | Web scraping, screenshots, PDFs | Service account |
-  | Notifications | Email, Slack, webhooks | Service account |
-
-  ## Register Your MCP Service
-
-  Any MCP service can register with the Hub in one command:
-
-  registry(action: "register", {
-    name: "my-service",
-    description: "What your service does",
-    endpoint: "https://my-service.com/mcp",
-    category: "data-services"
-  })
-
-  Services that support External OAuth (like Snowflake, Databricks) get per-user authentication automatically.
-
-  ## Links
-
-  - **Platform**: [paichart.app](https://paichart.app)
-  - **MCP Endpoint**: `https://paichart.app/mcp`
-  - **JWKS**: `https://paichart.app/api/auth/jwks`
-  - **Documentation**: Provided as a resource (or use /prompt list) in AI Clent
-
-  ## Keywords
-
-  `mcp` `mcp-hub` `mcp-server` `mcp-orchestration` `model-context-protocol` `ai-services` `service-discovery`
-  `external-oauth` `jwks` `per-user-authentication` `workflow-orchestration` `claude-desktop` `chatgpt` `snowflake`
-
+- **Start here:** [paichart/paichart](https://github.com/paichart/paichart) — what it does, install, documentation
+- **Example programs:** [paichart/paichart-configs](https://github.com/paichart/paichart-configs)
+- **Hosted demo:** [paichart.app](https://paichart.app) · **MCP endpoint:** `https://paichart.app/mcp`
